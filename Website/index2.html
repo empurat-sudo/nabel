@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marsnackie</title>
+
+  <!-- Font playful -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f6f8f7; /* background soft putih */
+  color: #243a4a; /* dark teal text */
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #ffffff;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 22px;
+  color: #ff6b6b; /* Marsnackie coral */
+}
+
+.navbar nav a {
+  position: relative;
+  color: #243a4a;
+  text-decoration: none;
+  margin-left: 30px;
+  font-weight: 600;
+  padding: 5px 0;
+}
+
+/* underline halus */
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 3px;
+  background: #243a4a;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== PAGE TITLE ===== */
+.page-title {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 800;
+  margin: 60px 0;
+  color: #243a4a;
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 40px 60px 20px;
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 28px;
+  padding: 0 60px 40px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+}
+
+/* ===== IMAGE PLACEHOLDER ===== */
+.card-img {
+  height: 110px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+/* pastel variants */
+.grad-orange {
+  background: linear-gradient(135deg, #ffd67d, #ff9f9f);
+}
+
+.grad-green {
+  background: linear-gradient(135deg, #b7e4c7, #f1f7a8);
+}
+
+.grad-yellow {
+  background: linear-gradient(135deg, #ffd89b, #fff3e0);
+}
+
+.grad-red {
+  background: linear-gradient(135deg, #ff7a7a, #ffe29a);
+}
+
+.grad-blue {
+  background: linear-gradient(135deg, #b8dceb, #eef6fa);
+}
+
+/* ===== CARD TEXT ===== */
+.card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #ff4d4f;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  background: #243a4a;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #1b2e3a;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  position: relative; /* WAJIB */
+  background: #243a4a;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 60px;
+}
+.hero {
+  min-height: calc(100vh - 80px); /* tinggi pas layar */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 60px 80px;
+  gap: 40px;
+}
+
+/* text kiri */
+.hero-text {
+  max-width: 520px;
+}
+
+.hero-text h1 {
+  font-size: 64px;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #243a4a;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #374151;
+}
+
+/* gambar kanan */
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 360px;
+  max-width: 100%;
+  animation: float 3s ease-in-out infinite;
+}
+/* ===== TESTIMONIAL ===== */
+.testimonial {
+  padding: 80px 60px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.testimonial-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 50px;
+  color: #243a4a;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: #f6f8f7;
+  padding: 30px 24px;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+}
+
+.testimonial-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border: 4px solid #ff6b6b;
+}
+
+.review {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.testimonial-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #243a4a;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-image {
+    margin-top: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 48px;
+  }
+}
+
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Marsnackie</div>
+
+<nav>
+  <a href="index2.html">Home</a>
+  <a href="aboutus.html">About Us</a>
+  <a href="catalog.html">Products</a>
+</nav>  
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>
+      APAKAH<br>
+      KAMU<br>
+      <span id="location">BOSEN?</span>
+    </h1>
+
+    <p class="subtitle">
+      Fresh snacks made for students full of energy 
+    </p>
+  </div>
+
+  <!-- HERO IMAGE -->
+  <div class="hero-image">
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZG53MWJpb3p6YTJhcmdodHVoYTI0ejdoZHFicWRlYnkxNXkxNjBvNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/TYJGc5wB1ZlQDYbxhl/giphy.gif" alt="Marsnackie Snack">
+  </div>
+</section>
+<!-- ===== TESTIMONIAL ===== -->
+<section class="testimonial">
+  <h2 class="testimonial-title">Apa Kata Mereka?</h2>
+
+  <div class="testimonial-grid">
+    
+    <div class="testimonial-card">
+      <img src="https://i.pravatar.cc/150?img=12" alt="Reviewer">
+      <p class="review">
+        "Snack-nya enak, fresh, dan harganya ramah kantong anak sekolah. 
+        Marsnackie jadi favorit kalau lagi jam istirahat!"
+      </p>
+      <h4>— Aulia, SMA</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="https://i.pravatar.cc/150?img=32" alt="Reviewer">
+      <p class="review">
+        "Packaging lucu, rasa gak pernah gagal. 
+        Cocok banget buat nemenin belajar atau nongkrong."
+      </p>
+      <h4>— Rizky, Pelajar</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="https://i.pravatar.cc/150?img=47" alt="Reviewer">
+      <p class="review">
+        "Pesannya gampang, pelayanannya cepat, dan snack selalu fresh.
+        Recommended!"
+      </p>
+      <h4>— Nabila, Bekasi</h4>
+    </div>
+
+  </div>
+</section>
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-content">
+    <p class="copyright">
+      © 2026 Marsnackie. All Rights Reserved.
+    </p>
+
+    <p class="license">
+      Licensed under Marsnackie Student Business
+    </p>
+
+    <p class="contact">
+      📞 Contact: <a href="tel:08123612367678">0812-3612-367678</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  const locations = [
+  "LAPAR?",
+  "BETE?",
+  "KESEL?",
+  "BINGUNG?",
+  "BADMOOD?"
+];
+
+let index = 0;
+const locationEl = document.getElementById("location");
+
+setInterval(() => {
+  locationEl.style.opacity = 0;
+
+  setTimeout(() => {
+    index = (index + 1) % locations.length;
+    locationEl.textContent = locations[index];
+    locationEl.style.opacity = 1;
+  }, 400);
+
+}, 2500);
+</script>
+</body>
+</html>
